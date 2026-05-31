@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urama Motors | Cars from Dubai & Imax Engine Oil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .hero-bg { background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1492144534652-4f8b5a7b3b3d?q=80&w=1920'); background-size: cover; }
+    .car-card { transition: all 0.3s; }
+    .car-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-black text-white sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-car text-3xl text-emerald-500"></i>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">URAMA MOTORS</h1>
+          <p class="text-xs text-emerald-400">Dubai • Onitsha</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex gap-8 text-sm font-medium">
+        <a href="#" onclick="showPage('home')" class="hover:text-emerald-400">Home</a>
+        <a href="#" onclick="showPage('cars')" class="hover:text-emerald-400">Our Cars</a>
+        <a href="#oil" onclick="showPage('home')" class="hover:text-emerald-400">Engine Oil</a>
+        <a href="#calculator" onclick="showPage('home')" class="hover:text-emerald-400">Duty Calculator</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button onclick="toggleDarkMode()" class="text-xl hover:text-emerald-400">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+          <i id="burger-icon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-black py-6 border-t border-gray-800">
+      <div class="flex flex-col gap-6 text-center text-lg">
+        <a href="#" onclick="showPage('home');toggleMobileMenu()" class="hover:text-emerald-400">Home</a>
+        <a href="#" onclick="showPage('cars');toggleMobileMenu()" class="hover:text-emerald-400">Our Cars</a>
+        <a href="#oil" onclick="showPage('home');toggleMobileMenu()" class="hover:text-emerald-400">Engine Oil</a>
+        <a href="#calculator" onclick="showPage('home');toggleMobileMenu()" class="hover:text-emerald-400">Duty Calculator</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+    <section class="hero-bg text-white py-28 text-center">
+      <div class="max-w-5xl mx-auto px-6">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">Premium Cars from Dubai</h1>
+        <h2 class="text-3xl text-emerald-400 font-semibold mb-6">+ Imax Premium Engine Oil</h2>
+        <p class="text-xl mb-10">Direct Import • Best Prices • Reliable Delivery</p>
+        <button onclick="showPage('cars')" class="bg-emerald-600 hover:bg-emerald-700 px-10 py-4 rounded-2xl text-lg font-semibold">Browse Cars</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- CARS PAGE -->
+  <div id="cars-page" class="hidden">
+    <section class="py-12 bg-gray-100 dark:bg-gray-900">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center mb-8">
+          <h1 class="text-4xl font-bold">Our Cars from Dubai</h1>
+          <button onclick="openAdminUpload()" class="bg-emerald-600 hover:bg-emerald-700 px-6 py-3 rounded-2xl flex items-center gap-2 text-sm">
+            <i class="fa-solid fa-upload"></i> Admin Upload
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl mb-10">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-sm mb-2">Brand</label>
+              <select id="brandFilter" class="w-full rounded-xl px-4 py-3 border dark:bg-gray-700">
+                <option value="">All Brands</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Lexus">Lexus</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="Honda">Honda</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm mb-2">Year</label>
+              <select id="yearFilter" class="w-full rounded-xl px-4 py-3 border dark:bg-gray-700">
+                <option value="">All Years</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm mb-2">Price Range</label>
+              <select id="priceFilter" class="w-full rounded-xl px-4 py-3 border dark:bg-gray-700">
+                <option value="">All Prices</option>
+                <option value="15">Under ₦20M</option>
+                <option value="25">₦20M - ₦35M</option>
+                <option value="40">Above ₦35M</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="filterCars()" class="w-full bg-black text-white py-3 rounded-xl hover:bg-emerald-600">Apply Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="car-listings" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Engine Oil -->
+  <section id="oil" class="py-16 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Imax Premium Engine Oil</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8">1 Litre — ₦8,500</div>
+        <div class="bg-emerald-50 dark:bg-emerald-900 border-2 border-emerald-600 rounded-3xl p-8 relative">
+          <div class="absolute -top-3 right-6 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm">Best Seller</div>
+          5 Litres — ₦38,000
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded-3xl p-8">25 Litres — ₦165,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Duty Calculator -->
+  <section id="calculator" class="py-16 bg-gray-900 text-white">
+    <div class="max-w-xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-8">Import Duty Calculator</h2>
+      <div class="bg-gray-800 rounded-3xl p-8">
+        <input type="number" id="carValue" placeholder="Car Value in USD" class="w-full bg-gray-700 rounded-2xl px-6 py-5 mb-6">
+        <button onclick="calculateDuty()" class="w-full bg-emerald-600 py-5 rounded-2xl text-lg font-semibold">Calculate</button>
+        <div id="result" class="mt-8 text-center text-xl min-h-[50px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/2348029934948" target="_blank" class="fixed bottom-6 right-6 bg-green-500 w-16 h-16 rounded-full flex items-center justify-center text-4xl text-white shadow-2xl z-50">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Car Detail Modal -->
+  <div id="car-modal" class="hidden fixed inset-0 bg-black/70 z-[100] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 max-w-2xl w-full rounded-3xl overflow-hidden">
+      <div class="relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/60 text-white w-10 h-10 rounded-full text-3xl">×</button>
+        <img id="modal-image" class="w-full h-72 object-cover">
+      </div>
+      <div class="p-8">
+        <h2 id="modal-title" class="text-3xl font-bold"></h2>
+        <p id="modal-price" class="text-3xl text-emerald-600 font-semibold mt-2"></p>
+        <p id="modal-mileage" class="text-gray-500"></p>
+        <p id="modal-desc" class="mt-4 text-gray-600 dark:text-gray-400"></p>
+
+        <button onclick="contactWhatsAppFromModal()" class="mt-10 w-full bg-black hover:bg-emerald-600 py-5 rounded-2xl text-white font-semibold">Contact on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Upload Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/70 z-[100] flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 max-w-lg w-full rounded-3xl p-8">
+      <h2 class="text-2xl font-bold mb-6">Add New Car</h2>
+      <input id="admin-model" placeholder="Model" class="w-full px-4 py-3 rounded-xl border mb-4 dark:bg-gray-700">
+      <input id="admin-price" type="number" placeholder="Price (Naira)" class="w-full px-4 py-3 rounded-xl border mb-4 dark:bg-gray-700">
+      <input id="admin-year" placeholder="Year" class="w-full px-4 py-3 rounded-xl border mb-4 dark:bg-gray-700">
+      <input type="file" id="admin-images" multiple accept="image/*" class="mb-6">
+      <button onclick="uploadNewCar()" class="w-full bg-emerald-600 py-4 rounded-2xl text-white">Upload Car</button>
+      <button onclick="closeAdminModal()" class="mt-3 w-full py-4 text-gray-500">Cancel</button>
+    </div>
+  </div>
+
+  <footer class="bg-black text-white py-12 text-center">
+    <p class="text-emerald-400 text-2xl font-bold">URAMA MOTORS</p>
+    <p>Onitsha, Anambra • Nigeria</p>
+  </footer>
+
+  <script>
+    let cars = [
+      { id:1, brand:"Toyota", year:"2023", price:18500000, model:"Camry XLE", mileage:"28,000 km", img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d", desc:"Full option, very clean Dubai import." },
+      { id:2, brand:"Lexus", year:"2022", price:28900000, model:"RX 350", mileage:"35,000 km", img:"https://images.unsplash.com/photo-1609521263047-f8f205293f24", desc:"Luxury SUV in excellent condition." },
+      { id:3, brand:"Mercedes", year:"2024", price:45000000, model:"GLE 450", mileage:"12,000 km", img:"https://images.unsplash.com/photo-1583121274602-3e2820c69888", desc:"Almost brand new, latest model." },
+      { id:4, brand:"Toyota", year:"2023", price:16500000, model:"Corolla LE", mileage:"41,000 km", img:"https://images.unsplash.com/photo-1621007947387-8e2f5c5c5e5d", desc:"Reliable and fuel efficient." },
+      { id:5, brand:"Honda", year:"2022", price:14200000, model:"Accord Sport", mileage:"52,000 km", img:"https://images.unsplash.com/photo-1609521263047-f8f205293f24", desc:"Sporty and comfortable." },
+      { id:6, brand:"Lexus", year:"2024", price:52000000, model:"LX 600", mileage:"8,000 km", img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d", desc:"Top of the line luxury." },
+      { id:7, brand:"Mercedes", year:"2023", price:32000000, model:"C300", mileage:"25,000 km", img:"https://images.unsplash.com/photo-1583121274602-3e2820c69888", desc:"Elegant executive sedan." },
+      { id:8, brand:"Toyota", year:"2024", price:22500000, model:"RAV4 Hybrid", mileage:"18,000 km", img:"https://images.unsplash.com/photo-1492144534652-4f8b5a7b3b3d", desc:"Hybrid efficiency with SUV space." }
+    ];
+
+    function renderCars(filteredCars) {
+      const container = document.getElementById('car-listings');
+      container.innerHTML = '';
+
+      filteredCars.forEach(car => {
+        const card = document.createElement('div');
+        card.className = "car-card bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow cursor-pointer";
+        card.innerHTML = `
+          <img src="${car.img}" class="w-full h-56 object-cover" onclick="openCarModal(${car.id})">
+          <div class="p-6" onclick="openCarModal(${car.id})">
+            <h3 class="font-bold text-xl">${car.model}</h3>
+            <p class="text-emerald-600 text-2xl font-semibold mt-1">₦${(car.price / 1000000).toFixed(1)}M</p>
+            <p class="text-sm text-gray-500">${car.year} • ${car.mileage}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCars() {
+      const brand = document.getElementById('brandFilter').value;
+      const year = document.getElementById('yearFilter').value;
+      const priceRange = document.getElementById('priceFilter').value;
+
+      let filtered = cars;
+
+      if (brand) filtered = filtered.filter(c => c.brand === brand);
+      if (year) filtered = filtered.filter(c => c.year === year);
+      if (priceRange === "15") filtered = filtered.filter(c => c.price < 20000000);
+      if (priceRange === "25") filtered = filtered.filter(c => c.price >= 20000000 && c.price <= 35000000);
+      if (priceRange === "40") filtered = filtered.filter(c => c.price > 35000000);
+
+      renderCars(filtered);
+    }
+
+    let currentCar = null;
+
+    function openCarModal(id) {
+      currentCar = cars.find(c => c.id === id);
+      if (!currentCar) return;
+
+      document.getElementById('modal-image').src = currentCar.img;
+      document.getElementById('modal-title').textContent = currentCar.model;
+      document.getElementById('modal-price').textContent = `₦${(currentCar.price / 1000000).toFixed(1)}M`;
+      document.getElementById('modal-mileage').textContent = `${currentCar.year} • ${currentCar.mileage}`;
+      document.getElementById('modal-desc').textContent = currentCar.desc;
+
+      document.getElementById('car-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('car-modal').classList.add('hidden');
+    }
+
+    function contactWhatsAppFromModal() {
+      if (currentCar) {
+        alert(`WhatsApp opened for ${currentCar.model} (Demo)`);
+      }
+      closeModal();
+    }
+
+    function openAdminUpload() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function uploadNewCar() {
+      const model = document.getElementById('admin-model').value;
+      if (model) {
+        alert(`"${model}" has been added! (Demo mode)`);
+        closeAdminModal();
+      } else {
+        alert("Please enter model name");
+      }
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('burger-icon');
+      menu.classList.toggle('hidden');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    }
+
+    function calculateDuty() {
+      const value = parseFloat(document.getElementById('carValue').value);
+      if (!value) return alert("Please enter car value");
+      const duty = Math.round(value * 0.45 + 2800);
+      document.getElementById('result').innerHTML = `Estimated Duty + Clearing: <span class="text-emerald-400">$${duty.toLocaleString()}</span>`;
+    }
+
+    function showPage(page) {
+      document.getElementById('home-page').classList.toggle('hidden', page === 'cars');
+      document.getElementById('cars-page').classList.toggle('hidden', page !== 'cars');
+      if (page === 'cars') renderCars(cars);
+    }
+
+    // Initial Load
+    window.onload = () => {
+      renderCars(cars);
+    };
+  </script>
+</body>
+</html>
